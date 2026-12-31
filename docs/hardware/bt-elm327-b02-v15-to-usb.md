@@ -42,7 +42,23 @@ and ATRV just reads whatever pin 16 carries):
   DLC plug; wire pin 16 (+12 V) and pins 4+5 (GND) to the supply. Cleaner
   than tapping the board, and the unit stays stock for vehicle use.
 
+## Parts to order (bench conversion)
+
+| # | Item | Search terms / spec | ~USD | Source |
+|---|---|---|---|---|
+| 1 | OBD2 **female** pigtail | "OBD2 16 pin female connector pigtail / connector with wire leads" — labeled wires preferred | 8–12 | Amazon |
+| 2 | USB-TTL bridge (CH340) | "CH340G 6-pin USB TTL serial adapter 3.3V/5V jumper" — **3-pack** (spares become future interfaces) | 8–10 | Amazon |
+| 3 | Dupont jumpers F-F | 10–20 cm, 40-pack | 6 | Amazon |
+| 4 | *(optional)* OBD2 **male** connector w/ leads | for the Phase 3 DIY VPW interface + vehicle-side bench work | 9 | Amazon |
+| 5 | *(optional)* 12 V 1 A wall adapter | only if no bench PSU; barrel-jack-to-screw-terminal if needed | 8–10 | Amazon |
+
+Core spend ≈ **$25**. Digikey comparison: nothing here is exclusive to them
+(a nicer FT232RL breakout exists there for ~$16, but 3 CH340s cost less than
+one FT232), and Digikey's flat shipping loses on small orders — save Digikey
+for a bundled Phase 3 components order (VPW transceiver parts).
+
 ## Rule zero: identify before soldering
+
 
 Pin numbering/order is not assumed from photos — measure it. Silkscreen is
 partially resolved in photos; mis-wiring TX/RX on an unknown level is how
