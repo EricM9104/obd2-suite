@@ -29,18 +29,27 @@ Our `obd-cli` already speaks this exact thing: `--port` = serial, default
 
 ## Bench power supply
 
-The adapter draws tens of milliamps — any regulated ~12 V source works
-(11.5–14.5 V is the realistic vehicle-battery window; the clone is not picky,
-and ATRV just reads whatever pin 16 carries):
+**Getting a dedicated unit** — spec it once, for everything: the ELM adapter
+now, the Arduino rigs, the DIY VPW interface, and the 0411 flash bench later.
 
-- **Bench PSU**: set 12.00 V (verify with DMM), current limit 0.1–0.2 A is
-  plenty. Bonus: DMM-vs-ATRV agreement validates the adapter's battery-sense
-  divider end-to-end — the same path the Phase 3 write-gate relies on.
-- **12 V wall adapter** (≥500 mA) or an **ATX PSU** (yellow = +12 V, black =
-  GND) both work; ATX brings free short-circuit protection.
-- **Connection**: a cheap **female OBD2 pigtail** receives the adapter's male
-  DLC plug; wire pin 16 (+12 V) and pins 4+5 (GND) to the supply. Cleaner
-  than tapping the board, and the unit stays stock for vehicle use.
+- **0–30 V / 10 A** complete unit is the sweet spot (~$50–70: Kaiweets /
+  RIDEN / KORAD class). A full PCM flash draws ~1 A; above 10 A buys nothing
+  on this bench.
+- **Adjustable current limit (CC mode)** is the feature that matters:
+  0.2 A while powering the ELM adapter (wiring mistakes become harmless
+  current-limiting), 1–2 A for PCM flash. PCM Hammer's public docs recommend
+  12.5–14 V at ~1 A with a good supply — weak power mid-write is the brick
+  scenario the Phase 3 gate exists to prevent.
+- **Fine adjustment (0.01 V steps) + preset memories**: you will live at
+  12.0 V ("battery"), 13.0–13.8 V ("running/flash").
+- **OVP set ~15.5 V** protects the PCM from a mis-set knob.
+- Digital V/A readout, output on/off switch.
+
+The adapter itself draws tens of milliamps — 11.5–14.5 V is the realistic
+vehicle-battery window; the clone is not picky, and ATRV just reads whatever
+pin 16 carries. Bonus: DMM-vs-ATRV agreement at a known setpoint validates
+the adapter's battery-sense divider end-to-end — the same path the Phase 3
+write-gate relies on.
 
 ## Parts to order (bench conversion)
 
@@ -48,20 +57,21 @@ and ATRV just reads whatever pin 16 carries):
 |---|---|---|---|---|
 | 1 | OBD2 **female** pigtail | "OBD2 16 pin female connector pigtail / connector with wire leads" — labeled wires preferred | 8–12 | Amazon |
 | 2 | USB-TTL bridge — **4× FT232RL Type-C breakout** (~$9/4) | "FT232RL USB to TTL serial converter 3.3V 5V breakout" — clone chips, fine on Linux (ftdi_sio); level jumper per board | 9 | Amazon |
-| 3 | Dupont jumpers F-F | 10–20 cm, 40-pack | 6 | Amazon |
-| 4 | *(optional)* OBD2 **male** connector w/ leads | for the Phase 3 DIY VPW interface + vehicle-side bench work | 9 | Amazon |
-| 5 | *(optional)* 12 V 1 A wall adapter | only if no bench PSU; barrel-jack-to-screw-terminal if needed | 8–10 | Amazon |
+| 3 | Dupont jumpers **F–F** | 10–20 cm, 40-pack — correct gender: both ends of the bridge (ELM header, FT232 pins) are male | 6 | Amazon |
+| 4 | Bench PSU **0–30 V / 10 A** | CC current limit, OVP, presets, 0.01 V steps — sized for the 0411 flash bench (12.5–14 V @ ~1 A) | 50–70 | Amazon |
+| 5 | *(optional)* OBD2 **male** connector w/ leads | for the Phase 3 DIY VPW interface + vehicle-side bench work | 9 | Amazon |
 
-Core spend ≈ **$23**. FT232RL 4-pack supersedes the CH340 suggestion: cheaper
-per unit, built-in Linux/macOS drivers, better arbitrary-baud behavior for the
-Phase 3 interface. Clone-chip caveats: (a) VCCIO jumper — set to 3.3 V for the
-ELM header if the board has one (either position works electrically for this
-conversion: FT232 at 5 V VCCIO reads 3.3 V inputs fine); (b) on Windows,
-FTDI's official driver has a history of disabling clone chips (PID→0000) —
-our bench is Linux, so this is only relevant if the bridge travels to a
-Windows box; unbrick tools exist. (c) RXD/TXD silkscreen orientation varies
-by vendor — if `probe` is silent, swap TX/RX first (already in bring-up
-troubleshooting).
+Core spend ≈ **$73** with the PSU. FT232RL 4-pack supersedes the CH340
+suggestion: cheaper per unit, built-in Linux/macOS drivers, better
+arbitrary-baud behavior for the Phase 3 interface. Clone-chip caveats: (a)
+VCCIO jumper — set to 3.3 V for the ELM header if the board has one (either
+position works electrically for this conversion: FT232 at 5 V VCCIO reads
+3.3 V inputs fine); (b) on Windows, FTDI's official driver has a history of
+disabling clone chips (PID→0000) — our bench is Linux, so this is only
+relevant if the bridge travels to a Windows box; unbrick tools exist. (c)
+RXD/TXD silkscreen orientation varies by vendor — if `probe` is silent,
+swap TX/RX first (already in bring-up troubleshooting). If the FT232 boards
+arrive with headers loose in the bag, solder the male headers in before use.
 
 ## Rule zero: identify before soldering
 
