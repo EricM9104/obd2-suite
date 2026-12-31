@@ -271,6 +271,16 @@ vehicle writes only after bench pass **and** your per-write confirmation.
 Polish Android BLE/SPP UX; J1850 PWM or ISO 9141-2 decoders beyond what Bitwise already covers;
 J2534 pass-through support; cloud anything. None of these block the mission.
 
+**Candidate future phases (community-driven, from GMT400 interest):**
+- **ALDL support (160-baud and 8192-baud)** — pre-1996 GM trucks (OBD1 / OBD1.5).
+  The transports and logging layers are protocol-agnostic by design, so this is
+  a new protocol module + definitions file (`aldl.toml`), same citation rules.
+  ALDL 8192 is extensively community-documented; still: every address/PID gets
+  a source or it doesn't load, and nothing is implemented against hardware we
+  can't test (sourcing a pre-96 truck or a bench ECM comes before that phase).
+- **Other OBD2 tooling** (free-form): freeze-frame viewers, readiness-monitor
+  reports, smog-check prep mode. Scope decided when Phase 2 lands.
+
 ## 10. Known unknowns — verification ledger (must be resolved with citations before implementation)
 
 | # | Unknown | Plan to resolve |
