@@ -237,9 +237,13 @@ dashboard and a multimeter, traffic log saved and replayed byte-identically.
 Deliverables: gm-mode22 module (addressing per §10 S1, confirmed on-vehicle before any `verified:
 true`), capture-driven PID harvest workflow (`observe → propose w/ citation → you approve →
 verify on vehicle`), poll scheduler aware of the ~10.4 kbaud bus budget (realistically a handful
-of values per second aggregate on VPW; adaptive rate), CSV logging, replay viewer, Flutter gauges
+of values per second aggregate on VPW — confirmed by capture analysis: per-parameter freshness
+< 1 Hz, see docs/research), CSV logging, replay viewer, Flutter gauges
 (custom dial widgets) + virtual dashboards, GM sim scenario. `gm-mode22.toml` grows only with
 cited entries.
+CSV logging includes **auxiliary channels** (GPS lat/long/alt/speed from the phone on Android,
+injected via the same platform seam as Bluetooth) — with a **location-redaction export**
+("share without location") from day one, since the owner logs GPS intentionally.
 **Exit criteria:** a logged drive produces a complete CSV; full replay in UI; every displayed PID
 traceable to a sourced definition; scheduler respects bus budget (no dropped/overlapping frames).
 

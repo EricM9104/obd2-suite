@@ -1,12 +1,15 @@
 # Yukon captures — Car Scanner (phone) + Bluetooth ELM327
 
-**Provenance:** the project owner's own 1996 GMC Yukon, logged Oct 2025 – Jan 2026
-with the "Car Scanner" phone app over a Bluetooth ELM327. 47 CSV files, ~80 MB,
+**Provenance:** the project owner's own 1996 GMC Yukon, logged Oct 2025 – Oct 2026
+(47 sessions, ~80 MB) with the "Car Scanner" phone app over a Bluetooth ELM327,
 kept in `yukon scanner old data for reference/` in the working tree.
 
-**Not in git.** The folder is `.gitignore`d on purpose: several sessions include
-phone GPS columns (Latitude/Longitude) — vehicle location traces do not belong
-in a public repository. This note records what matters from them.
+**GPS is an intentional part of these logs** (owner-enabled data-logging
+setting): 7 sessions carry real coordinates, ~6,500 points total. That makes
+location an auxiliary channel our own logger must support — see §5 — and also
+the reason this folder is **not in git**: a public repository must not publish
+a year of driving history (home, work, routes). The owner can override this
+locally; the default protects the public repo.
 
 ## 1. What was actually on the bus (capture-verified for this vehicle)
 
@@ -55,12 +58,13 @@ meters), Average speed, Fuel economizer, Instant engine power & Power from MAF
 
 ## 3. GM Mode 22 — ledger item S2 status
 
-**No GM-enhanced (Mode 22) columns appear in any capture.** Car Scanner ran
-only the standard set on this vehicle. So community-documented Mode 22 PIDs
-(PLAN §10 S1/S2) remain *unverified for this vehicle*; Phase 2 confirms them
-from our own captures, cross-checked against the GM service manual data-stream
-list. (Car Scanner's custom-PID feature can serve as an independent cross-check
-later.)
+**No GM-enhanced (Mode 22) columns appear in any capture** — checked across all
+47 sessions (incl. the 2026 files): every column is standard Mode 01, app-computed,
+or phone GPS. Car Scanner ran only the standard set on this vehicle. So
+community-documented Mode 22 PIDs (PLAN §10 S1/S2) remain *unverified for this
+vehicle*; Phase 2 confirms them from our own captures, cross-checked against the
+GM service manual data-stream list. (Car Scanner's custom-PID feature can serve
+as an independent cross-check later.)
 
 ## 4. Throughput — the real number for the Phase 2 poll scheduler
 
@@ -80,10 +84,18 @@ exchanges per second. Design consequence (already in PLAN §9 P2): the poll
 scheduler must treat bus budget as the scarce resource, poll only what is
 displayed, and display staleness honestly (timestamp every value).
 
-## 5. Fixture value
+## 5. Fixture value + design consequence: auxiliary channels
 
 These CSVs are *value-level* (decoded, no raw wire bytes), so they cannot drive
 the ELM simulator — but they are the yardstick for the Phase 2 CSV/replay layer:
 same columns must reproduce plausible curves, and any PID we claim is
 "capture-verified" must trace back here. Phase 2's CSV importer will read this
 format (time + `Name (unit)` wide layout) as an import source.
+
+Because the owner logs GPS deliberately, our Phase 2 CSV format gets proper
+**auxiliary channels** (gps.latitude, gps.longitude, gps.altitude, gps.speed,
+accel etc.) alongside bus parameters — injected from the phone on Android
+through the same platform-injection seam as Bluetooth, so the core stays
+platform-neutral. And because aux channels can carry location, the logger
+grows a **"share without location" redaction export** from day one: strip
+aux/location columns for anything that leaves the machine.
