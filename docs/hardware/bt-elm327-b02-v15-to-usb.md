@@ -112,10 +112,17 @@ RXD      ---------- pin that carried "ELM…"  (ELM's UART output)
 Level notes:
 
 - Expected UART side: **3.3 V** (the 1117-3.3 exists to power the BT module).
-  Any bridge works; a CH340 is the safe all-rounder (reads 3.3 V inputs
-  reliably at 5 V VCC, and drives 5 V into the PIC's RX, which is fine).
-- Do not feed header VCC from the bridge; the board makes its own 3.3 V.
-  Only GND must be shared.
+  Any bridge works; the chosen board is the 4× FT232RL Type-C breakout
+  (listing photo verified): bottom 6-pin header `DTR RX TX VCC CTS GND`,
+  pre-soldered, with a 5V/3.3V VCCIO jumper — **set to 3.3 V**, then confirm
+  with the DMM that the UART pins idle ~3.3 V (the board also breaks out
+  RXL/TXL pads; if the bottom RX/TX pair ever reads odd, measure the L-pads
+  and use whichever pair idles at 3.3 V).
+- `VCC`, `CTS`, `DTR` stay **unconnected** — the bridge self-powers from USB;
+  the ELM board from 12 V. Only GND is shared.
+- The bottom `RX`/`TX` labeling convention varies by vendor (chip-view vs
+  remote-device-view). Bitwise identifies the ELM side; if the link is
+  silent with the adapter LED blinking, swap RX/TX once and retry.
 - Measure first anyway (Rule zero); record measured idle levels here.
 
 ## Bring-up sequence
