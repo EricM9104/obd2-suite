@@ -47,15 +47,21 @@ and ATRV just reads whatever pin 16 carries):
 | # | Item | Search terms / spec | ~USD | Source |
 |---|---|---|---|---|
 | 1 | OBD2 **female** pigtail | "OBD2 16 pin female connector pigtail / connector with wire leads" — labeled wires preferred | 8–12 | Amazon |
-| 2 | USB-TTL bridge (CH340) | "CH340G 6-pin USB TTL serial adapter 3.3V/5V jumper" — **3-pack** (spares become future interfaces) | 8–10 | Amazon |
+| 2 | USB-TTL bridge — **4× FT232RL Type-C breakout** (~$9/4) | "FT232RL USB to TTL serial converter 3.3V 5V breakout" — clone chips, fine on Linux (ftdi_sio); level jumper per board | 9 | Amazon |
 | 3 | Dupont jumpers F-F | 10–20 cm, 40-pack | 6 | Amazon |
 | 4 | *(optional)* OBD2 **male** connector w/ leads | for the Phase 3 DIY VPW interface + vehicle-side bench work | 9 | Amazon |
 | 5 | *(optional)* 12 V 1 A wall adapter | only if no bench PSU; barrel-jack-to-screw-terminal if needed | 8–10 | Amazon |
 
-Core spend ≈ **$25**. Digikey comparison: nothing here is exclusive to them
-(a nicer FT232RL breakout exists there for ~$16, but 3 CH340s cost less than
-one FT232), and Digikey's flat shipping loses on small orders — save Digikey
-for a bundled Phase 3 components order (VPW transceiver parts).
+Core spend ≈ **$23**. FT232RL 4-pack supersedes the CH340 suggestion: cheaper
+per unit, built-in Linux/macOS drivers, better arbitrary-baud behavior for the
+Phase 3 interface. Clone-chip caveats: (a) VCCIO jumper — set to 3.3 V for the
+ELM header if the board has one (either position works electrically for this
+conversion: FT232 at 5 V VCCIO reads 3.3 V inputs fine); (b) on Windows,
+FTDI's official driver has a history of disabling clone chips (PID→0000) —
+our bench is Linux, so this is only relevant if the bridge travels to a
+Windows box; unbrick tools exist. (c) RXD/TXD silkscreen orientation varies
+by vendor — if `probe` is silent, swap TX/RX first (already in bring-up
+troubleshooting).
 
 ## Rule zero: identify before soldering
 
