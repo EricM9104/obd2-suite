@@ -1,0 +1,35 @@
+# Synthetic bench vehicle — SIMULATED DATA for development and tests.
+# PID expressions give physical values over t (seconds); the simulator
+# encodes them with the inverse of the SAE J1979 formulas.
+name: yukon-bench
+adapter: "ELM327 v1.5"
+vin: "SIMULATEDVEHICLE1"
+battery_volts: 12.6
+battery_drift_volts: 0.2
+response_delay_ms: 12
+pids:
+  "04": "0.15 + 0.45*abs(sin(t/9))"
+  "05": "82 + 6*sin(t/600)"
+  "06": "2 + 6*sin(t/13)"
+  "07": "1 + 4*sin(t/97)"
+  "0B": "35 + 12*sin(t/12)"
+  "0C": "800 + 1500*sin(t/25) + 60*sin(t/4)"
+  "0D": "abs(60*sin(t/90))"
+  "0E": "-2 + 18*abs(sin(t/7))"
+  "0F": "25 + 4*sin(t/900)"
+  "10": "2 + 35*abs(sin(t/11))"
+  "11": "0.08 + 0.4*abs(sin(t/15))"
+  "1F": "floor(t)"
+  "30": "3"
+  "31": "floor(t/3600)"
+  "33": "101"
+  "42": "12.5 + 0.9*abs(sin(t/120))"
+  "43": "20 + 60*abs(sin(t/9))"
+  "45": "0.1 + 0.5*abs(sin(t/15))"
+  "46": "18 + 5*sin(t/1200)"
+  "5C": "95 + 8*sin(t/700)"
+stored_dtc: ["P0133", "P0141"]
+pending_dtc: []
+permanent_dtc: []
+clearable: true
+faults: {}

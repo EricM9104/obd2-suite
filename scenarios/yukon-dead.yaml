@@ -1,0 +1,10 @@
+# Vehicle that never connects: exercises BUS INIT...FAILED / UNABLE TO CONNECT.
+# SIMULATED DATA.
+name: yukon-dead
+adapter: "ELM327 v1.5"
+vin: "SIMULATEDVEHICLE1"
+battery_volts: 12.4
+response_delay_ms: 5
+pids: {}
+faults:
+  unable_to_connect: true

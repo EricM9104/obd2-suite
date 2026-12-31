@@ -4,7 +4,9 @@ Homebrew, open-source (MIT) OBD2 logging and tuning suite.
 Vehicle: 1996 GMC Yukon (OBD2, SAE J1850 VPW on DLC pin 2, 10.4 kbaud, bus idles high ~12 V,
 dominant pulled low ~0–4 V). Later: LS1B/"0411" PCM swap on the same bench.
 
-Status: **DRAFT — awaiting approval. No code is written until this plan is approved.**
+Status: **Phase 0 done; Phase 1 in progress** (core+CLI+sim built, tested against
+sim; Flutter app pending Flutter SDK install). Real-vehicle captures from the
+Yukon archived and analyzed: see docs/research/yukon-car-scanner-captures.md.
 
 ---
 

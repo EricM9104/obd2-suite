@@ -1,0 +1,16 @@
+# Fault-injection scenario: NO DATA PID + a stored DTC. SIMULATED DATA.
+name: yukon-faults
+adapter: "ELM327 v1.5"
+vin: "SIMULATEDVEHICLE1"
+battery_volts: 12.1
+response_delay_ms: 5
+pids:
+  "0C": "1500"
+  "0D": "0"
+  "05": "88"
+stored_dtc: ["P0102"]
+faults:
+  no_data_pids: ["11"]
+  unable_to_connect: false
+  hangup_after_requests: 0
+  garble_every: 0

@@ -1,0 +1,15 @@
+[package]
+name = "obd-sim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "ELM327 + J1850 VPW vehicle simulator (TCP / PTY) with scripted scenarios and fault injection"
+
+[dependencies]
+obd-core = { path = "../obd-core" }
+serde.workspace = true
+serde_yaml.workspace = true
+clap.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true

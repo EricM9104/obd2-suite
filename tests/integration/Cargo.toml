@@ -1,0 +1,18 @@
+[package]
+name = "integration"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "End-to-end tests: obd-core client stack against obd-sim"
+
+[dependencies]
+obd-core = { path = "../../core/obd-core" }
+obd-sim = { path = "../../core/obd-sim" }
+serde_yaml.workspace = true
+tempfile = "3"
+
+[[test]]
+name = "full_flow"
+
+[[test]]
+name = "faults"

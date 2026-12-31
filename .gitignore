@@ -4,3 +4,7 @@ Cargo.lock.orig
 core/target
 .idea/
 .vscode/
+
+# Owner's vehicle data (includes GPS traces) — stays local, never published.
+"yukon scanner old data for reference/"
+yukon scanner old data for reference/

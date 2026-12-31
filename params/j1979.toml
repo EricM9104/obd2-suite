@@ -1,0 +1,474 @@
+# j1979.toml — SAE J1979 / ISO 15031-5 standard (legislated) PIDs.
+#
+# Project rule (docs/PLAN.md §1): NEVER invent PIDs, addresses or keys.
+# Every entry below cites its source; `verified = true` means the definition
+# is the standard itself (Mode 01/09 tables, SAE J1979, mirrored by the
+# ELM Electronics ELM327 datasheet). The loader refuses entries without a
+# citation, so community additions to gm-mode22.toml must carry a source too.
+#
+# Formulas use response bytes A, B, C, ... (payload after mode+PID).
+
+# ---------------------------------------------------------------- bitmaps --
+
+[[parameter]]
+id = "m01_00_supported_01_20"
+name = "PIDs supported [01-20]"
+mode = 0x01
+pid = 0x00
+bytes = 4
+formula = "A"
+unit = "bitmap"
+source = "SAE J1979 (Mode 01 PID 0x00); ISO 15031-5"
+verified = true
+note = "Bit-decoded by the application (see supported_from_bitmap)."
+
+[[parameter]]
+id = "m01_20_supported_21_40"
+name = "PIDs supported [21-40]"
+mode = 0x01
+pid = 0x20
+bytes = 4
+formula = "A"
+unit = "bitmap"
+source = "SAE J1979 (Mode 01 PID 0x20); ISO 15031-5"
+verified = true
+note = "Bit-decoded by the application."
+
+[[parameter]]
+id = "m01_40_supported_41_60"
+name = "PIDs supported [41-60]"
+mode = 0x01
+pid = 0x40
+bytes = 4
+formula = "A"
+unit = "bitmap"
+source = "SAE J1979 (Mode 01 PID 0x40); ISO 15031-5"
+verified = true
+note = "Bit-decoded by the application."
+
+# ----------------------------------------------------------------- status --
+
+[[parameter]]
+id = "m01_01_monitor_status"
+name = "Monitor status since DTC clear"
+mode = 0x01
+pid = 0x01
+bytes = 4
+formula = "A"
+unit = "bits"
+source = "SAE J1979 (Mode 01 PID 0x01); ISO 15031-5"
+verified = true
+note = "Byte A bit 7 = MIL; A bits 6-0 = DTC count (see mil_and_status)."
+
+[[parameter]]
+id = "m01_03_fuel_system_status"
+name = "Fuel system status"
+mode = 0x01
+pid = 0x03
+bytes = 2
+formula = "A"
+unit = "bits"
+source = "SAE J1979 (Mode 01 PID 0x03); ISO 15031-5"
+verified = true
+
+# ------------------------------------------------------------------- load --
+
+[[parameter]]
+id = "m01_04_engine_load"
+name = "Calculated engine load"
+mode = 0x01
+pid = 0x04
+bytes = 1
+formula = "A * 100 / 255"
+unit = "%"
+min = 0.0
+max = 100.0
+source = "SAE J1979 (Mode 01 PID 0x04); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_43_abs_load"
+name = "Absolute load value"
+mode = 0x01
+pid = 0x43
+bytes = 2
+formula = "(A * 256 + B) * 100 / 255"
+unit = "%"
+min = 0.0
+max = 250.0
+source = "SAE J1979 (Mode 01 PID 0x43); ISO 15031-5"
+verified = true
+
+# ------------------------------------------------------------ temperatures --
+
+[[parameter]]
+id = "m01_05_coolant_temp"
+name = "Engine coolant temperature"
+mode = 0x01
+pid = 0x05
+bytes = 1
+formula = "A - 40"
+unit = "C"
+min = -40.0
+max = 215.0
+source = "SAE J1979 (Mode 01 PID 0x05); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_0f_intake_air_temp"
+name = "Intake air temperature"
+mode = 0x01
+pid = 0x0F
+bytes = 1
+formula = "A - 40"
+unit = "C"
+min = -40.0
+max = 215.0
+source = "SAE J1979 (Mode 01 PID 0x0F); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_46_ambient_air_temp"
+name = "Ambient air temperature"
+mode = 0x01
+pid = 0x46
+bytes = 1
+formula = "A - 40"
+unit = "C"
+min = -40.0
+max = 215.0
+source = "SAE J1979 (Mode 01 PID 0x46); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_5c_engine_oil_temp"
+name = "Engine oil temperature"
+mode = 0x01
+pid = 0x5C
+bytes = 1
+formula = "A - 40"
+unit = "C"
+min = -40.0
+max = 210.0
+source = "SAE J1979 (Mode 01 PID 0x5C); ISO 15031-5"
+verified = true
+
+# ------------------------------------------------------------- fuel trims --
+
+[[parameter]]
+id = "m01_06_stft_bank1"
+name = "Short term fuel trim Bank 1"
+mode = 0x01
+pid = 0x06
+bytes = 1
+formula = "(A - 128) * 100 / 128"
+unit = "%"
+min = -100.0
+max = 99.2
+source = "SAE J1979 (Mode 01 PID 0x06); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_07_ltft_bank1"
+name = "Long term fuel trim Bank 1"
+mode = 0x01
+pid = 0x07
+bytes = 1
+formula = "(A - 128) * 100 / 128"
+unit = "%"
+min = -100.0
+max = 99.2
+source = "SAE J1979 (Mode 01 PID 0x07); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_08_stft_bank2"
+name = "Short term fuel trim Bank 2"
+mode = 0x01
+pid = 0x08
+bytes = 1
+formula = "(A - 128) * 100 / 128"
+unit = "%"
+min = -100.0
+max = 99.2
+source = "SAE J1979 (Mode 01 PID 0x08); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_09_ltft_bank2"
+name = "Long term fuel trim Bank 2"
+mode = 0x01
+pid = 0x09
+bytes = 1
+formula = "(A - 128) * 100 / 128"
+unit = "%"
+min = -100.0
+max = 99.2
+source = "SAE J1979 (Mode 01 PID 0x09); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_0a_fuel_pressure"
+name = "Fuel system pressure"
+mode = 0x01
+pid = 0x0A
+bytes = 1
+formula = "A * 3"
+unit = "kPa"
+min = 0.0
+max = 765.0
+source = "SAE J1979 (Mode 01 PID 0x0A); ISO 15031-5"
+verified = true
+
+# ------------------------------------------------------- engine + vehicle --
+
+[[parameter]]
+id = "m01_0b_intake_map"
+name = "Intake manifold absolute pressure"
+mode = 0x01
+pid = 0x0B
+bytes = 1
+formula = "A"
+unit = "kPa"
+min = 0.0
+max = 255.0
+source = "SAE J1979 (Mode 01 PID 0x0B); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_0c_engine_rpm"
+name = "Engine RPM"
+mode = 0x01
+pid = 0x0C
+bytes = 2
+formula = "(A * 256 + B) / 4"
+unit = "rpm"
+min = 0.0
+max = 16383.75
+source = "SAE J1979 (Mode 01 PID 0x0C); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_0d_vehicle_speed"
+name = "Vehicle speed"
+mode = 0x01
+pid = 0x0D
+bytes = 1
+formula = "A"
+unit = "km/h"
+min = 0.0
+max = 255.0
+source = "SAE J1979 (Mode 01 PID 0x0D); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_0e_timing_advance"
+name = "Timing advance"
+mode = 0x01
+pid = 0x0E
+bytes = 1
+formula = "(A - 128) / 2"
+unit = "deg"
+min = -64.0
+max = 63.5
+source = "SAE J1979 (Mode 01 PID 0x0E); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_10_maf"
+name = "Mass air flow"
+mode = 0x01
+pid = 0x10
+bytes = 2
+formula = "(A * 256 + B) / 100"
+unit = "g/s"
+min = 0.0
+max = 655.35
+source = "SAE J1979 (Mode 01 PID 0x10); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_11_throttle_pos"
+name = "Throttle position"
+mode = 0x01
+pid = 0x11
+bytes = 1
+formula = "A * 100 / 255"
+unit = "%"
+min = 0.0
+max = 100.0
+source = "SAE J1979 (Mode 01 PID 0x11); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_33_barometric"
+name = "Barometric pressure"
+mode = 0x01
+pid = 0x33
+bytes = 1
+formula = "A"
+unit = "kPa"
+min = 0.0
+max = 255.0
+source = "SAE J1979 (Mode 01 PID 0x33); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_42_module_voltage"
+name = "Control module voltage"
+mode = 0x01
+pid = 0x42
+bytes = 2
+formula = "(A * 256 + B) / 1000"
+unit = "V"
+min = 0.0
+max = 65.535
+source = "SAE J1979 (Mode 01 PID 0x42); ISO 15031-5"
+verified = true
+note = "Cross-check for the write-gate battery voltage check (Phase 3)."
+
+[[parameter]]
+id = "m01_44_commanded_equiv_ratio"
+name = "Commanded equivalence ratio"
+mode = 0x01
+pid = 0x44
+bytes = 2
+formula = "(A * 256 + B) / 32768"
+unit = "ratio"
+min = 0.0
+max = 2.0
+source = "SAE J1979 (Mode 01 PID 0x44); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_45_rel_throttle"
+name = "Relative throttle position"
+mode = 0x01
+pid = 0x45
+bytes = 1
+formula = "A * 100 / 255"
+unit = "%"
+min = 0.0
+max = 100.0
+source = "SAE J1979 (Mode 01 PID 0x45); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_47_abs_throttle_b"
+name = "Absolute throttle position B"
+mode = 0x01
+pid = 0x47
+bytes = 1
+formula = "A * 100 / 255"
+unit = "%"
+min = 0.0
+max = 100.0
+source = "SAE J1979 (Mode 01 PID 0x47); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_4c_throttle_actuator"
+name = "Throttle actuator"
+mode = 0x01
+pid = 0x4C
+bytes = 1
+formula = "A * 100 / 255"
+unit = "%"
+min = 0.0
+max = 100.0
+source = "SAE J1979 (Mode 01 PID 0x4C); ISO 15031-5"
+verified = true
+
+# -------------------------------------------------------------- counters --
+
+[[parameter]]
+id = "m01_1f_runtime"
+name = "Time since engine start"
+mode = 0x01
+pid = 0x1F
+bytes = 2
+formula = "A * 256 + B"
+unit = "s"
+min = 0.0
+max = 65535.0
+source = "SAE J1979 (Mode 01 PID 0x1F); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_21_mil_distance"
+name = "Distance traveled with MIL on"
+mode = 0x01
+pid = 0x21
+bytes = 2
+formula = "A * 256 + B"
+unit = "km"
+min = 0.0
+max = 65535.0
+source = "SAE J1979 (Mode 01 PID 0x21); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_4d_mil_time"
+name = "Time run with MIL on"
+mode = 0x01
+pid = 0x4D
+bytes = 2
+formula = "A * 256 + B"
+unit = "min"
+min = 0.0
+max = 65535.0
+source = "SAE J1979 (Mode 01 PID 0x4D); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_30_warmups_since_clear"
+name = "Warm-ups since codes cleared"
+mode = 0x01
+pid = 0x30
+bytes = 1
+formula = "A"
+unit = "count"
+min = 0.0
+max = 255.0
+source = "SAE J1979 (Mode 01 PID 0x30); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_31_distance_since_clear"
+name = "Distance since codes cleared"
+mode = 0x01
+pid = 0x31
+bytes = 2
+formula = "A * 256 + B"
+unit = "km"
+min = 0.0
+max = 65535.0
+source = "SAE J1979 (Mode 01 PID 0x31); ISO 15031-5"
+verified = true
+
+[[parameter]]
+id = "m01_5e_fuel_rate"
+name = "Engine fuel rate"
+mode = 0x01
+pid = 0x5E
+bytes = 2
+formula = "(A * 256 + B) / 20"
+unit = "L/h"
+min = 0.0
+max = 3277.75
+source = "SAE J1979 (Mode 01 PID 0x5E); ISO 15031-5"
+verified = true
+
+# ------------------------------------------------------------ vehicle info --
+
+[[parameter]]
+id = "m09_02_vin"
+name = "Vehicle identification number"
+mode = 0x09
+pid = 0x02
+bytes = 17
+formula = "A"
+unit = "ascii"
+source = "SAE J1979 (Mode 09 PID 02); ISO 15031-5"
+verified = true
+note = "Assembled from segments by the application (decode_vin)."
