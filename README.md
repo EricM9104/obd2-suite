@@ -42,6 +42,35 @@ With a real USB ELM327 adapter (default 38400 baud):
 cargo run -p obd-cli -- --port /dev/ttyUSB0 probe
 ```
 
+## Safety & liability — read before plugging anything into a vehicle
+
+This is hobbyist software, provided **AS IS, with no warranty of any kind**
+(see `LICENSE`). By using it you accept full responsibility for what happens
+to your vehicle, your modules, and anything attached to them.
+
+- Vehicles are safety-critical machines. Software that talks to them — and
+  especially software that **writes to engine controllers** — can brick a
+  module, disable a vehicle, or worse if used carelessly or on hardware it
+  was never tested against.
+- This software has been developed against specific hardware (a 1996 GMC
+  Yukon and a bench simulator). **Your vehicle may behave differently.**
+- Write operations are gated behind multiple safety checks (saved full read,
+  checksum validation, battery voltage check, explicit typed confirmation).
+  Those checks exist because mistakes are real: don't bypass them, bench-test
+  on a spare module before ever writing to a vehicle, and never flash
+  anything you can't afford to replace.
+- Modifying emissions-related calibrations may be illegal where you live
+  (in the US, EPA anti-tampering rules apply to on-road vehicles). You are
+  responsible for knowing and following your local laws.
+- Never configure or operate this software while driving.
+- Not affiliated with, endorsed by, or supported by General Motors, ELM
+  Electronics, or any vehicle or tool manufacturer. All trademarks belong
+  to their respective owners.
+
+The authors and contributors accept no liability for damage, loss, or legal
+consequences arising from use of this software. If that's not acceptable to
+you, don't use it.
+
 ## License
 
 MIT — see `LICENSE`.
